@@ -694,7 +694,25 @@ a[href="https://www.linkedin.com/in/albertoguti/"]:focus-visible{outline:2px sol
 
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Alberto Gutiérrez", "url": "https://albertogu.com/"}</script>
-<style>.timeline-item .role-scope{font-size:13px;font-weight:700;color:#4f8e70;margin:5px 0 10px}</style><link rel="stylesheet" href="globe.css"><link rel="stylesheet" href="portfolio.css"></head>
+<style>.timeline-item .role-scope{font-size:13px;font-weight:700;color:#4f8e70;margin:5px 0 10px}</style><link rel="stylesheet" href="globe.css"><link rel="stylesheet" href="portfolio.css"><script>
+function cloneAlberto(source, prefix) {
+  const copy = source.cloneNode(true);
+  // Keep the SVG independent when the original guide is collapsed.
+  const ids = new Map();
+  for (const node of copy.querySelectorAll('[id]')) {
+    ids.set(node.id, prefix + '-' + node.id);
+    node.id = ids.get(node.id);
+  }
+  for (const shape of copy.querySelectorAll('[fill],[stroke]')) {
+    for (const attr of ['fill','stroke']) {
+      const match = /^url\(#([^)]+)\)$/.exec(shape.getAttribute(attr));
+      if (match && ids.has(match[1])) shape.setAttribute(attr, 'url(#' + ids.get(match[1]) + ')');
+    }
+  }
+  return copy;
+}
+</script>
+</head>
 <body>
   <main id="top">
     <div class="wrap hero">
@@ -962,8 +980,7 @@ let seed=Number(day.replaceAll('-',''));function random(){seed=(seed*1664525+101
       ghost.dataset.context = actor.dataset.context || 'intro';
       ghost.dataset.state = actor.dataset.state || '';
       ghost.setAttribute('aria-hidden','true');
-      ghost.append(handle.querySelector('svg').cloneNode(true));
-      ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      ghost.append(cloneAlberto(handle.querySelector('svg'),'ghost'));
       const bounds=handle.getBoundingClientRect();
       ghost.style.width=bounds.width+'px'; ghost.style.height=bounds.height+'px';
       ghost.style.transform='none';
@@ -1132,8 +1149,7 @@ let seed=Number(day.replaceAll('-',''));function random(){seed=(seed*1664525+101
   dialog.innerHTML=`<button class="timing-close" aria-label="Close game">×</button><p class="timing-kicker">The timing challenge</p><h2 id="timing-title">5.00 seconds</h2><p class="timing-intro">Tap Alberto to start. Tap again when you think five seconds have passed.</p><button class="timing-actor timing-touch" type="button" aria-label="Touch Alberto to start"><span class="timing-touch-label">Tap to start</span></button><p id="timing-prompt" role="status"></p><button class="timing-random-start" type="button">Play random instead</button><div class="timing-result" hidden></div><div class="timing-contact" hidden><p>Good timing to get in touch.</p><a href="mailto:albertogutipe@gmail.com?subject=Let%27s%20connect%20%E2%80%94%20your%20portfolio">Let’s talk — email Alberto</a></div><div class="timing-after" hidden><button class="timing-again" type="button">Play 5 seconds again</button><button class="timing-random" type="button">Random target</button><a class="timing-share" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div>`;
   document.body.append(dialog);
   const source=document.querySelector('#character-button svg');
-  const figure=source.cloneNode(true);
-  figure.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  const figure=cloneAlberto(source,'timing');
   const ns='http://www.w3.org/2000/svg',tired=document.createElementNS(ns,'g');
   tired.classList.add('timing-tired-pose');
   tired.innerHTML=`<path d="M100 220 81 267 84 309M125 222 143 266 138 309" fill="none" stroke="#394b59" stroke-width="23" stroke-linecap="round"/><path d="m84 311-17 3m71-3 17 3" stroke="#112731" stroke-width="15" stroke-linecap="round"/>`;
@@ -1196,8 +1212,7 @@ let seed=Number(day.replaceAll('-',''));function random(){seed=(seed*1664525+101
   document.querySelector('.companion-options').append(play);
   const invitation=document.createElement('div');invitation.className='timing-invitation';
   invitation.innerHTML='<div class="timing-invite-copy"><h3>Can you hit 5.00 seconds?</h3><p>Tap Alberto, count in your head, then stop the clock.</p><button class="timing-start-cta" type="button">Play the 5-second challenge</button></div><button class="timing-invite-character" type="button" aria-label="Play the timing challenge with Alberto"><span>Play with me!</span></button>';
-  const invitingFigure=source.cloneNode(true);
-  invitingFigure.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  const invitingFigure=cloneAlberto(source,'invite');
   invitingFigure.setAttribute('aria-hidden','true');
   invitation.querySelector('.timing-invite-character').append(invitingFigure);
   invitation.querySelectorAll('button').forEach(button=>button.addEventListener('click',open));
@@ -1600,8 +1615,7 @@ apply();
     flyer.dataset.world = id;
     flyer.dataset.context = actor.closest('#companion')?.dataset.context || 'intro';
     flyer.dataset.state = actor.closest('#companion')?.dataset.state || '';
-    flyer.append(actor.querySelector('svg').cloneNode(true));
-    flyer.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    flyer.append(cloneAlberto(actor.querySelector('svg'),'flyer'));
     flyer.querySelector('ellipse')?.remove();
     document.body.append(flyer);
     const size = Math.min(start.width, 155);
