@@ -694,7 +694,7 @@ a[href="https://www.linkedin.com/in/albertoguti/"]:focus-visible{outline:2px sol
 
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Alberto Gutiérrez", "url": "https://albertogu.com/"}</script>
-<style>.timeline-item .role-scope{font-size:13px;font-weight:700;color:#4f8e70;margin:5px 0 10px}</style><link rel="stylesheet" href="globe.css"></head>
+<style>.timeline-item .role-scope{font-size:13px;font-weight:700;color:#4f8e70;margin:5px 0 10px}</style><link rel="stylesheet" href="globe.css"><link rel="stylesheet" href="portfolio.css"></head>
 <body>
   <main id="top">
     <div class="wrap hero">
@@ -876,7 +876,11 @@ let seed=Number(day.replaceAll('-',''));function random(){seed=(seed*1664525+101
     }
   });
   new IntersectionObserver(entries => {
-    character.classList.toggle('is-floating', !entries[0].isIntersecting);
+    const floating = !entries[0].isIntersecting;
+    if(floating !== character.classList.contains('is-floating') && floating === character.classList.contains('guide-expanded')){
+      character.querySelector('#companion-toggle').click();
+    }
+    character.classList.toggle('is-floating', floating);
   }, {threshold:0}).observe(document.querySelector('#character-home'));
   syncPause();
   react('wave', 'Hi, I’m Alberto. Let’s explore.');
@@ -1071,7 +1075,7 @@ let seed=Number(day.replaceAll('-',''));function random(){seed=(seed*1664525+101
     const expanded=guide.classList.toggle('guide-expanded');
     toggle.setAttribute('aria-expanded',String(expanded));
     toggle.setAttribute('aria-label',expanded?'Hide Alberto’s guide':'Open Alberto’s guide');
-    toggle.innerHTML=expanded?'×':'<img src="assets/a002dab570bea31324bf.png" alt="">';
+    toggle.innerHTML=expanded?'×':'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><path d="M10 10h2v9m-3 0h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
   });
 })();
 
@@ -1494,7 +1498,7 @@ function apply(){
  });
  if(document.documentElement.lang!==lang)document.documentElement.lang=lang;
  document.title=lang==='es'?'Alberto Gutiérrez — Negocio, Marketing y Data Science':lang==='fr'?'Alberto Gutiérrez — Stratégie, Marketing et Data Science':'Alberto Gutiérrez — Business, Marketing & Data Science';
- bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));
+ bar.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt']});
 }
 let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;apply();});}});
@@ -1923,4 +1927,4 @@ document.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e
 document.documentElement.addEventListener('pointerleave',hide);window.addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});fine.addEventListener('change',hide);reduced.addEventListener('change',hide);
 })();
 </script>
-<script src="globe.js"></script></html>
+<script src="globe.js"></script><script src="previews.js"></script><script src="portfolio.js"></script></html>
