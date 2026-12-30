@@ -49,11 +49,11 @@ cards.forEach((card,i)=>{
  const more=make('button','case-open',card)
  more.setAttribute('aria-haspopup','dialog')
  more.onclick=()=>{
-  const playing=card.querySelector('[aria-pressed=true].demo-button')
-  if(playing)playing.click()
+  const playing=card.querySelector('[data-playing].demo-button')
+  if(playing)card.dispatchEvent(new Event('pointerleave'))
   const art=link.querySelector('.project-art')
   const labels=['El reto|Challenge|Le défi','Mi trabajo|My work|Mon travail','El resultado|Outcome|Le résultat']
-  show('<div class="case-brand '+art.classList[1]+'"><img alt="" src="'+art.querySelector('img').src+'"></div><h2 id="ux-title">'+link.querySelector('h3').textContent+'</h2>'+tags(cases[i][0])+labels.map((l,n)=>'<section><h3>'+tr(l)+'</h3><p>'+tr(cases[i][n+1])+'</p></section>').join('')+'<a class="ux-action" href="'+link.href+'" target="_blank" rel="noopener noreferrer">'+tr('Visitar proyecto|Visit project|Voir le projet')+' ↗</a>')
+  show('<div class="case-brand '+art.classList[1]+'"><img alt="" src="'+art.querySelector('img').src+'"></div><h2 id="ux-title">'+link.querySelector('h3').textContent+'</h2>'+tags(cases[i][0])+window.caseScreens(i,link.querySelector('h3').textContent)+labels.map((l,n)=>'<section><h3>'+tr(l)+'</h3><p>'+tr(cases[i][n+1])+'</p></section>').join('')+'<a class="ux-action" href="'+link.href+'" target="_blank" rel="noopener noreferrer">'+tr('Visitar proyecto|Visit project|Voir le projet')+' ↗</a>')
  }
 })
 const jobs=all('.timeline-item')
@@ -82,7 +82,7 @@ const questions=[
 const ask=make('button','ask-alberto',$('.companion-options'))
 ask.setAttribute('aria-haspopup','dialog')
 ask.onclick=()=>{
- show('<div class="ask-title"><img src="assets/a002dab570bea31324bf.png" alt=""><h2 id="ux-title">'+ask.textContent+'</h2></div>'+questions.map(([q,a,id,cta])=>'<details name="ask"><summary>'+tr(q)+'</summary><p>'+tr(a)+'</p><a href="#'+id+'">'+tr(cta)+' ↓</a></details>').join(''))
+ show('<div class="ask-title"><img src="assets/portrait.webp" alt=""><h2 id="ux-title">'+ask.textContent+'</h2></div>'+questions.map(([q,a,id,cta])=>'<details name="ask"><summary>'+tr(q)+'</summary><p>'+tr(a)+'</p><a href="#'+id+'">'+tr(cta)+' ↓</a></details>').join(''))
  content.querySelectorAll('a').forEach(a=>a.onclick=()=>modal.close())
 }
 
@@ -110,11 +110,10 @@ function copyLabel(){
 }
 const bar=$('.language-switch')
 const theme=make('button','ux-theme',bar)
-const system=matchMedia('(prefers-color-scheme: dark)')
-let choice
+let choice='light'
 try{choice=localStorage.getItem('ag-theme')}catch{}
 function applyTheme(){
- const dark=choice?choice==='dark':system.matches
+ const dark=choice==='dark'
  html.classList.toggle('night',dark)
  theme.setAttribute('aria-label',tr('Modo oscuro|Dark mode|Mode sombre'))
  theme.setAttribute('aria-pressed',String(dark))
@@ -125,7 +124,6 @@ theme.onclick=()=>{
  try{localStorage.setItem('ag-theme',choice)}catch{}
  applyTheme()
 }
-system.addEventListener('change',applyTheme)
 function localise(){
  cards.forEach((card,i)=>{
   card.querySelector('.ux-tags')?.remove()
