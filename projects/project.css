@@ -25,7 +25,7 @@ p{color:var(--muted);margin:15px 0}
 .copy p{font-size:clamp(18px,1.56vw,23px);line-height:1.36;letter-spacing:-.018em}
 .tags{gap:6px;flex-wrap:wrap;margin:23px 0 32px}
 .tags b{font-size:13px;font-weight:550;border-radius:9px;padding:5px 10px;background:var(--panel)}
-.visit{display:inline-block;padding:13px 22px;font-size:16px;font-weight:650;border-radius:32px}
+.visit{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;font-size:16px;font-weight:650;border-radius:32px}
 .player{width:58%;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 24px 48px -18px #12353042,0 1px 5px #152b311a}
 .player>div{position:relative;font-size:13px;color:var(--muted);height:40px;justify-content:center}
 i{position:absolute;left:18px;height:8px;width:8px;border-radius:50%;background:currentColor;box-shadow:14px 0,28px 0;opacity:.38}
@@ -46,7 +46,7 @@ figure img{aspect-ratio:16/10;object-fit:cover;margin-bottom:8px}
 .gallery button>span{position:absolute;bottom:12px;right:12px;padding:6px 12px;border-radius:22px;font-size:14px;background:var(--panel)}
 .next{background:var(--base);border-radius:20px;gap:22px;padding:clamp(20px,4vw,50px)}
 .next strong{display:block;font-size:clamp(24px,3vw,42px)}
-.next>span{margin-left:auto;font-size:36px}
+.project-arrow{width:21px;flex:none}.next>.project-arrow{margin-left:auto;width:32px}
 footer{padding:42px 0}
 dialog{border:none;background:none;width:min(94vw,1150px);padding:0;overflow:visible}
 dialog::backdrop{background:#071d20cf}
@@ -116,3 +116,5 @@ dialog img:has(+img),dialog img+img{width:min(45vw,46svh)}
 .handset .device:after{content:'';position:absolute;left:-4%;top:49%;width:12%;height:4.7%;border-radius:48%;background:radial-gradient(at 63% 30%,#f8cbb1,#d7a185 70%,#ae735a);transform:rotate(-26deg);box-shadow:0 2px 3px #15212b30}
 .wherepace .handset video{aspect-ratio:390/844;border-radius:14% / 6.5%;pointer-events:none}
 @media(max-width:740px){.pocket{grid-template-columns:1fr;text-align:center;gap:18px}.pocket h2,.pocket p{margin-inline:auto}.handset{max-width:380px}}
+
+.handset .reach{position:absolute;inset:0;pointer-events:none}
