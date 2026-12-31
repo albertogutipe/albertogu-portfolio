@@ -14,18 +14,9 @@ const icon=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 const arrow=icon('M4 12h16m-6-6 6 6-6 6')
 const tags=items=>'<div class="ux-tags">'+items.map(t=>'<span>'+tr(t)+'</span>').join('')+'</div>'
 const cases=[
- [['Product Design','UX/UI','Desarrollo web|Web development|Développement web'],
- 'Al preparar una carrera, calculaba a mano dónde y cuándo podría verme mi familia.|Before a race, I used to work out by hand where and when my family could see me.|Avant chaque course, je calculais à la main où et quand mes proches pourraient me voir.',
- 'Reuní el recorrido GPX, el ritmo objetivo y los tiempos de paso en una misma herramienta.|I combined the GPX route, target pace and estimated split times in one tool.|J’ai réuni le tracé GPX, l’allure cible et les temps de passage dans un seul outil.',
- 'El corredor puede elegir un punto del recorrido y compartir la hora prevista de paso con quienes van a animarlo.|Runners can pick a spot on the course and share their expected arrival time with supporters.|Le coureur peut choisir un point du parcours et partager son heure de passage estimée avec ses proches.'],
- [['Business Intelligence','Gantt','Planificación|Planning|Planification'],
- 'En el equipo necesitábamos ver qué campañas coincidían en el tiempo y en qué mercados.|Our team needed to see which campaigns overlapped and in which markets.|Notre équipe devait repérer les campagnes simultanées sur chaque marché.',
- 'Construí un calendario de Gantt con filtros por mercado y una barra de duración para cada campaña.|I built a Gantt calendar with market filters and a timeline for each campaign.|J’ai créé un calendrier de Gantt avec un filtre par marché et une barre de durée par campagne.',
- 'El equipo puede aislar un mercado y detectar qué promociones compiten por las mismas fechas antes de ajustar el plan.|The team can isolate a market and spot competing promotions before adjusting the schedule.|L’équipe peut isoler un marché et repérer les promotions qui se chevauchent avant d’ajuster le calendrier.'],
- [['SEO','Analytics','CMS'],
- 'El estudio necesitaba mostrar sus proyectos y poder actualizar su portfolio tras la migración web.|The studio needed to showcase its projects and keep its portfolio up to date after migrating the site.|Le cabinet souhaitait présenter ses projets et actualiser son portfolio après la migration du site.',
- 'Desarrollé la galería y el gestor de contenidos, gestioné la migración SEO y configuré la analítica y el consentimiento de cookies.|I built the gallery and CMS, managed the SEO migration and set up analytics and cookie consent.|J’ai développé la galerie et le CMS, géré la migration SEO et configuré les statistiques et le consentement aux cookies.',
- 'El estudio puede editar y publicar proyectos desde el CMS. Los visitantes pueden filtrarlos por tipo de obra.|The studio can edit and publish projects from the CMS. Visitors can filter them by building type.|Le cabinet peut modifier et publier des projets dans le CMS. Les visiteurs peuvent les filtrer par type de réalisation.']
+ [['Product Design','UX/UI','Desarrollo web|Web development|Développement web']],
+ [['Business Intelligence','Gantt','Planificación|Planning|Planification']],
+ [['SEO','Analytics','CMS']],
 ]
 const modal=make('dialog','ux-panel',document.body)
 modal.setAttribute('aria-labelledby','ux-title')
@@ -44,18 +35,6 @@ function show(body){
  modal.scrollTop=0
 }
 const cards=all('.demo-card')
-cards.forEach((card,i)=>{
- const link=card.querySelector('.demo-link')
- const more=make('button','case-open',card)
- more.setAttribute('aria-haspopup','dialog')
- more.onclick=()=>{
-  const playing=card.querySelector('[data-playing].demo-button')
-  if(playing)card.dispatchEvent(new Event('pointerleave'))
-  const art=link.querySelector('.project-art')
-  const labels=['El reto|Challenge|Le défi','Mi trabajo|My work|Mon travail','El resultado|Outcome|Le résultat']
-  show('<div class="case-brand '+art.classList[1]+'"><img alt="" src="'+art.querySelector('img').src+'"></div><h2 id="ux-title">'+link.querySelector('h3').textContent+'</h2>'+tags(cases[i][0])+window.caseScreens(i,link.querySelector('h3').textContent)+labels.map((l,n)=>'<section><h3>'+tr(l)+'</h3><p>'+tr(cases[i][n+1])+'</p></section>').join('')+'<a class="ux-action" href="'+link.href+'" target="_blank" rel="noopener noreferrer">'+tr('Visitar proyecto|Visit project|Voir le projet')+' ↗</a>')
- }
-})
 const jobs=all('.timeline-item')
 const tools=[['Looker','Excel','Salesforce'],['Email','Afiliación|Affiliates|Affiliation','Performance','KPIs'],['Patrocinios|Sponsorships|Parrainage','Imagen corporativa|Brand identity|Identité visuelle']]
 const flags={
@@ -128,9 +107,7 @@ function localise(){
  cards.forEach((card,i)=>{
   card.querySelector('.ux-tags')?.remove()
   card.querySelector('h3').insertAdjacentHTML('afterend',tags(cases[i][0]))
-  const more=card.querySelector('.case-open')
-  more.innerHTML=tr('Ver caso|View case study|Voir le cas')+arrow
-  more.setAttribute('aria-label',more.textContent+' · '+card.querySelector('h3').textContent)
+  card.querySelector('.visit').innerHTML=tr('Ver proyecto|View project|Voir le projet')+arrow
  })
  jobs.forEach((job,i)=>job.querySelector('.job-tags').innerHTML=tags(tools[i]))
  ask.textContent=tr('Pregúntale a Alberto|Ask Alberto|Demander à Alberto')

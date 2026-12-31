@@ -10,15 +10,12 @@
 .jump-nav a:hover,.days span{background:var(--soft)}
 .jump-nav a[aria-current],.days .played{background:var(--deep);color:var(--surface)}
 body :is(#projects,#experience,#skills,#education,#running,#approach,#contact){scroll-margin-top:85px}
-:is(.jump-nav a,.play-stats summary,#orbit,.case-shots button,.demo-frame button,.runner-secret button,.result-art):focus-visible{outline:3px solid #68a937;outline-offset:1px}
-body:has(.demo-frame[open],.runner-secret[open]){overflow:hidden}
-.demo-frame,.runner-secret{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:22px;background:var(--surface);color:var(--deep);box-shadow:0 24px 80px #0928224d;width:min(94vw,1000px,130svh);max-height:92svh}
-.demo-frame::backdrop,.runner-secret::backdrop{background:#082c34a8;backdrop-filter:blur(5px)}
-.demo-frame header{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-size:14px}
-.demo-frame header span{font-size:10px;color:var(--accent)}
-.demo-frame main{width:100%;margin:0;padding:0}
-.demo-frame :is(video,img),.case-shots img{display:block;width:100%;height:auto}
-.demo-frame button,.runner-secret button,.result-art{background:var(--soft);border:none;color:var(--deep);border-radius:40px;font-size:24px;width:42px;height:42px}
+:is(.jump-nav a,.play-stats summary,#orbit,.case-shots button,.runner-secret button,.result-art):focus-visible{outline:3px solid #68a937;outline-offset:1px}
+body:has(.runner-secret[open]){overflow:hidden}
+.runner-secret{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:22px;background:var(--surface);color:var(--deep);box-shadow:0 24px 80px #0928224d;width:min(94vw,1000px,130svh);max-height:92svh}
+.runner-secret::backdrop{background:#082c34a8;backdrop-filter:blur(5px)}
+.case-shots img{display:block;width:100%;height:auto}
+.runner-secret button,.result-art{background:var(--soft);border:none;color:var(--deep);border-radius:40px;font-size:24px;width:42px;height:42px}
 .case-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .case-shots button{padding:0;border:1px solid var(--stroke);border-radius:12px;overflow:hidden}
 .play-stats{color:var(--deep);margin:18px auto 0}
@@ -50,7 +47,6 @@ body:has(.demo-frame[open],.runner-secret[open]){overflow:hidden}
  .jump-nav a{font-size:13px;padding:12px}
  .game-history{grid-template-columns:1fr;gap:14px;padding:16px 4px}
  .play-stats summary{padding:10px 14px;font-size:12px}
- .demo-frame header{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.victory{display:none}#orbit>div{transition:none}}
 #orbit-note{position:fixed;z-index:1400;box-shadow:0 6px 25px #0f292838;border:1px solid var(--stroke)}
@@ -65,3 +61,64 @@ body:has(.demo-frame[open],.runner-secret[open]){overflow:hidden}
  @keyframes ponder{0%,100%{opacity:0;translate:0 0}50%{opacity:1;translate:0 -5px}}
 }
 @media(prefers-reduced-motion:reduce){#orbit>div,#orbit:has([data-key]:hover)>div{transition:none}}
+/* The stage stays in flow. Its small companion has a separate, fixed viewport. */
+#character-home #companion-message{height:60px;display:grid;align-content:center}
+#scroll-guide{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:1100;pointer-events:none;color:var(--deep)}
+#scroll-guide button{pointer-events:auto;font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+#scroll-guide .dock-person{position:relative;display:block}
+#scroll-guide .character-body{animation:none}
+#scroll-guide .dock-person svg{display:block}
+#scroll-guide .dock-person span{position:absolute;bottom:calc(100% + 6px);right:0;width:max-content}
+#scroll-guide .dock-person:after{content:'';position:absolute;inset:0 -12px;z-index:-1;background:radial-gradient(ellipse,var(--surface) 10%,transparent 73%)}
+#scroll-guide .dock-person svg{width:110px;height:170px;overflow:visible}
+#scroll-guide .dock-person span{pointer-events:none;max-width:184px;padding:12px 16px;font-size:14px;font-weight:550;line-height:1.32;background:var(--surface);border:1px solid var(--stroke);border-radius:18px 18px 3px 18px;box-shadow:0 6px 20px #10372d14}
+#scroll-guide:not(.compact) #companion-toggle,#scroll-guide.compact .dock-person{display:none}
+#scroll-guide.compact #companion-toggle{display:grid;place-items:center;width:50px;height:50px}
+#scroll-guide button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#scroll-guide :is(.academic-accessories,.laptop,.running-outfit){display:none}
+#scroll-guide[data-context=education] .academic-accessories,#scroll-guide:is([data-context=running],[data-context=games]) .running-outfit,#scroll-guide:is([data-context=skills],[data-context=approach]) .laptop{display:block;opacity:1}
+#scroll-guide:is([data-context=running],[data-context=games]) :is(.leg,.arm)>path:first-child{stroke:#d9a484}
+#scroll-guide .character-head,#character-button .character-head{filter:none}
+body.legal-open #scroll-guide{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #scroll-guide.speaking .dock-person span{animation:dock-note 4.5s both}
+ #scroll-guide.speaking .dock-person:is(:hover,:focus-visible) span{animation:none}
+ @keyframes dock-note{0%,100%{opacity:0}6%,88%{opacity:1}}
+}
+@media(max-width:760px){
+ #character-home #companion-message{height:52px}
+ #scroll-guide{right:6px}
+ #scroll-guide .dock-person svg{width:76px;height:117px}
+ #scroll-guide .dock-person span{max-width:156px;padding:9px 12px;font-size:12px}
+ #scroll-guide .dock-person span{bottom:calc(100% + 4px)}
+}
+#projects .demo-link .visit{display:flex!important;align-items:center;justify-content:space-between;margin-top:auto;padding:16px 0 8px;font-size:15px;font-weight:650;color:var(--accent)}
+#projects .demo-link .external{display:none!important}
+#projects .demo-link:hover .visit svg{translate:3px 0}
+@media(min-width:1000px) and (max-width:1410px){
+ #top>.wrap:not(.hero),#projects>.wrap,#skills>.wrap{max-width:calc(100% - 180px)}
+}
+
+#scroll-guide .dock-person,#character-button{touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+#scroll-guide .dock-person>svg{pointer-events:none}
+#scroll-guide.carried .dock-person{cursor:grabbing}
+#scroll-guide.carried .dock-person{opacity:0}
+.drag-character-ghost{z-index:1500}
+#character-home #character-button>svg{scale:1.05}
+body.in-transit :is(#character-button,#scroll-guide){visibility:hidden}
+.trip-actor{position:fixed;pointer-events:none;z-index:1400;transform-origin:top left}
+.trip-actor .character-body{animation:none}
+.trip-actor :is(.academic-accessories,.running-outfit,.laptop){display:none}
+.trip-actor[data-trip="running"] .running-outfit,.trip-actor[data-trip="skills"] .laptop,.trip-actor[data-trip="approach"] .laptop{display:block;opacity:1}
+.trip-actor[data-trip="running"] :is(.leg,.arm)>path:first-child{stroke:#d9a484}
+body.dragging-character #top .world-nav a.drop-ready{transform:none!important;background:var(--deep)!important;border-radius:26px;box-shadow:0 0 0 5px #7cb28d42}
+body.dragging-character #top .world-nav a.drop-ready .nav-label{color:var(--surface)!important;background:transparent!important}
+
+@media(prefers-reduced-motion:no-preference){
+ #scroll-guide:not(.still,.carried) .character-body{transform-origin:110px 314px;animation:dock-breathe 4.6s ease-in-out infinite}
+ #scroll-guide:not(.still) .character-head{transform-origin:110px 130px;transition:rotate .35s ease}
+ #scroll-guide:not(.still) .dock-person:hover .character-head{rotate:-5deg}
+ #scroll-guide:not(.still) .dock-person>svg{transition:rotate .2s ease;transform-origin:50% 27%}
+
+ @keyframes dock-breathe{0%,100%{transform:rotate(-.65deg)}50%{transform:rotate(.8deg) translateY(-3px)}}
+}
