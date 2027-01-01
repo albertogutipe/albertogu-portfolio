@@ -11,6 +11,7 @@
  function setLanguage(code){
   const lang=['es','en','fr'].includes(code)?code:'en'
   document.documentElement.lang=lang
+  $('.legal-links').setAttribute('aria-label',{es:'Información legal',en:'Legal information',fr:'Informations légales'}[lang])
   try{sessionStorage.setItem('ag-language',lang)}catch{}
   all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
   $('dialog button').ariaLabel={es:'Cerrar',en:'Close',fr:'Fermer'}[lang]

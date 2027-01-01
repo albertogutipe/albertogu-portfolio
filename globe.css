@@ -55,7 +55,9 @@ body .language-switch{position:absolute!important;top:0;left:4%;width:92%;max-wi
 html body,body *,body *::before,body *::after{font-family:"Host Grotesk",sans-serif!important}
 #top .hero-side{--headroom:80px;--footroom:166px;--mid:calc((100% + var(--headroom) - var(--footroom))/2)}
 #top .hero-side #orbit{top:var(--mid);width:min(92vw,calc(max(720px,100svh) - var(--headroom) - var(--footroom)),880px)}
-#top .hero-side #character-home{padding:var(--headroom) 0 var(--footroom)}
+/* Center the scaled controls within the space reserved above the name. */
+#top .hero-side #character-home{padding:var(--headroom) 0 var(--footroom);grid-template: minmax(0,1fr) / minmax(0,1fr)}
+#top #character-home #companion{grid-area:1/1}
 #top .hero-side h1,#top .hero-side>.portrait-role,#top .hero-contact-actions{position:absolute;left:50%;translate:-50%;width:max-content;margin:0!important;white-space:nowrap;z-index:3}
 #top .hero-side h1{bottom:76px;color:#102b28;font-weight:700;font-size:clamp(34px,4.2vw,52px)!important;letter-spacing:-.05em}
 #top .hero-side>.portrait-role{bottom:calc(83px + clamp(38px,4.6vw,57px));font-size:13px;font-weight:600;letter-spacing:.08em;color:#356653}

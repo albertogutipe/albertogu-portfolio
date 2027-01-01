@@ -70,10 +70,12 @@ const stats=document.createElement('details')
 stats.className='play-stats wrap'
 $('.games-pair').after(stats)
 stats.innerHTML='<summary><strong></strong><span></span></summary><div class="game-history"><section></section><section></section></div>'
+const storageNote=add('p','activity-storage',stats)
 const fmt=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+String(Math.floor(ms%1000/10)).padStart(2,'0')
 const iso=t=>new Date(t).toISOString().slice(0,10)
 let currentDay=today()
 function render(){
+ storageNote.innerHTML=tr('Tu actividad se guarda en este navegador sin caducidad automática.|Your activity is stored in this browser without automatic expiry.|Votre activité est conservée dans ce navigateur sans expiration automatique.')+' <a href="#legal-privacidad">'+tr('Privacidad y borrado de datos|Privacy and data deletion|Confidentialité et suppression des données')+'</a>'
  const end=Date.parse(currentDay)
  let streak=0
  for(let t=end-(records[currentDay]?0:dayMs);records[iso(t)];t-=dayMs)streak++
